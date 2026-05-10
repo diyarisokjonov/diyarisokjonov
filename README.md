@@ -8,29 +8,25 @@
 
 </div>
 
----
+<br>
 
-### What I am building
+I am an 18 year old solo developer. I built Fenrid over seven months alongside high school.
 
-Fenrid is a community platform built on a zero-knowledge architecture. Every direct message is end-to-end encrypted using cryptography.
+Fenrid is a community platform built as a Discord alternative with end-to-end encrypted DMs, native events and giveaways, and voice/video infrastructure. Every message is encrypted client-side before it reaches the server. Keys exist only on the user's device.
 
-The encryption stack processes your passphrase through 600,000 PBKDF2 iterations, derives keys via HKDF, performs X25519 key exchange, and encrypts each message independently with AES-256-GCM. Keys exist only on your device. They are never transmitted. Server administrators have no technical mechanism to access message content.
+<br>
 
-Beyond encryption, Fenrid replaces the fragile bot ecosystems that community managers have been patching for a decade: native events, giveaways, roles, cross-server channel bridging through Shared Channels, and a zero-retention AI layer that processes nothing permanently.
+## Encryption
 
----
-
-### Cryptographic foundation
 ```text
-Passphrase 
-  → PBKDF2 (SHA-256 · 600,000 iterations · random salt)
-  → HKDF (SHA-256) 
-  → X25519 key pair 
-
-Per message 
-  → ECIES with AES-256-GCM 
-  → Unique IV per message 
-  → Keys generated and destroyed per session
+Passphrase
+→ PBKDF2 (SHA-256 · 600,000 iterations · random salt)
+→ HKDF (SHA-256)
+→ X25519 key pair
+Per message
+→ ECIES with AES-256-GCM
+→ Unique IV per message
+→ Keys generated and destroyed per session
 ```
 
 <div align="center">
@@ -45,40 +41,47 @@ Per message
 
 </div>
 
----
+<br>
 
-### Planned integrations
+## Stack
+
+Frontend: Next.js 16, TypeScript. Backend: Supabase. Voice/Video: LiveKit. Storage: Cloudflare R2. Hosting: Vercel. Payments: Stripe.
+
+<br>
+
+## Planned Features (not yet built)
 
 <table>
 <tr>
 <td width="50%">
 
 **Shared Channels**
-Two independent servers bridge a specific channel natively. Messages post to both in real time. No bots, no webhooks, no polling. The bridging is built into the platform infrastructure. Your partnerships will be more **seamless, integrated, and secure than ever before.**
+
+Two independent servers bridge a specific channel natively. Messages post to both in real time. No bots, no webhooks, no polling.
 
 **Broadcast Mode**
-An organizer in a parent voice channel pushes audio to all nested sub-channels simultaneously. Members stay in their rooms. **Perfect for town halls, tournaments with groups, large-scale events, and synchronized briefings.**
+
+An organizer in a parent voice channel pushes audio to all nested sub-channels simultaneously. Members stay in their rooms.
 
 </td>
 <td width="50%">
 
 **FenridAI**
-A server-scoped AI layer. Mention-triggered, zero data retention, native access to server metadata including event schedules and giveaway states. Server owners configure a custom system prompt within defined security boundaries. **Intelligence that understands your community context.**
+
+A server-scoped AI layer. Mention-triggered, zero data retention, native access to server metadata including event schedules and giveaway states.
 
 **Native Events and Giveaways**
-Events and giveaways are built directly into the platform. No third-party bots required, no external permissions, no broken webhooks. Community leaders run large-scale events and prize distributions natively. **Reliability and engagement, baked right into the core.**
+
+Built directly into the platform. No third-party bots, no external permissions, no broken webhooks.
 
 </td>
 </tr>
 </table>
 
-
----
+<br>
 
 <div align="center">
 
-
 [![fenrid.com](https://img.shields.io/badge/Join_the_waitlist_at_fenrid.com-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://fenrid.com)
-
 
 </div>
